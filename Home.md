@@ -14,5 +14,5 @@
 
 >  ──  ├── [Docker Compose environment EOP fpr Go app](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Docker-Compose-environment-EOP-fpr-Go-app)
 
->  ──  ├── [To elevate this system & To trace transactions]()
+>  ──  ├── [To elevate this system & To trace transactions](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/To-elevate-this-system-&-To-trace-transactions)
 

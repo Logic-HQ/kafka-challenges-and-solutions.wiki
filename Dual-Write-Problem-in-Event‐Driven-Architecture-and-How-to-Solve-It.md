@@ -19,4 +19,4 @@ To avoid this data inconsistency, developers use architectural patterns that dec
 
 
 
-A deep dive into the dual write problem in event-driven micro-services — why writing to a database and publishing an event without silent fails, and how to fix it with the Outbox Pattern, Change Data Capture, and Event Sourcing.
+A deep dive into the dual write problem in event-driven micro-services — why writing to a database and publishing an event without silent fails, and how to fix it with the [Outbox Pattern](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Transactional-Outbox-Pattern), Change Data Capture, and Event Sourcing.

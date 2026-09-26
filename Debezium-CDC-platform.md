@@ -2,7 +2,7 @@
 
 Debezium is an open-source, log-based Change Data Capture (CDC) platform that captures row-level changes (inserts, updates, deletes) in your database as they happen and streams them into event brokers like Apache Kafka.
 
-When building applications using Go and MySQL, Debezium solves the Dual-Write Problem and establishes a foundation for Exactly-Once Semantics (EOS) by fundamentally changing how data leaves your application.
+When building applications using Go and MySQL, Debezium solves the Dual-Write Problem and establishes a foundation for [Exactly-Once Semantics (EOS)](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Achieving-EOS-Exactly%E2%80%90Once-Semantics) by fundamentally changing how data leaves your application.
 
 
 ## How Debezium Works with MySQL
@@ -79,13 +79,25 @@ Configure Debezium specifically to look only at your outbox_events table using t
 
 ------------------------------
 
-## Achieving Exactly-Once Semantics (EOS)
-Debezium guarantees at-least-once delivery from the database to Kafka because it saves its read position (offsets). If it crashes, it picks up right where it left off, which can result in duplicate messages during rare edge-case restarts. [3, 6] 
-To turn this into Exactly-Once Semantics down the line, apply these two practices: [8] 
+Here is the complete configuration for your Debezium MySQL Connector utilizing the Outbox Router, alongside a production-ready idempotent Go consumer using the standard kafka-go library.
+------------------------------
+## 1. Debezium MySQL Connector JSON
+This configuration monitors your outbox_events table and routes messages to a clean Kafka topic (account-events) instead of exposing raw internal database schemas.
 
+CODE
+[debezium_connector.json](https://github.com/Logic-HQ/kafka-challenges-and-solutions/blob/main/kafka/outbox_events/account_events/debezium_connector.json)
 
-| Action Layer | Mechanism | Implementation |
-|---|---|---|
-| Kafka Layer | Idempotent Producers | Enable enable.idempotence=true in Kafka Connect to prevent Debezium from writing duplicate messages to Kafka brokers due to network retries. |
-| Consumer Layer (Go) | Idempotent Consumers | Ensure your downstream Go consumer microservices look at the id field from the outbox schema. Before executing work, consumers must check a distributed cache/DB (like Redis) to see if that unique id has already been processed. |
+---
+Note on SMT execution: With this configuration, an event written with aggregate_type = "account" is dynamically published directly to a topic named account-events. The transaction ID is placed as the message key for Kafka partitioning, and the event_type is injected into the Kafka message headers.
+------------------------------
+## 2. Idempotent Go Consumer Design
+This consumer pattern uses a Redis distributed cache as an idempotency guard. It utilizes an atomic SET NX command (Set if Not Exists) to ensure that even if Debezium or Kafka delivers a duplicate event, it is processed exactly once.
 
+CODE
+[consumer.go](https://github.com/Logic-HQ/kafka-challenges-and-solutions/blob/main/kafka/outbox_events/consumer.go)
+
+## Key Architectural Protections in this Design
+
+   1. Explicit Fetching vs. Reading: Instead of using .ReadMessage() (which auto-commits), we use .FetchMessage() and manually call .CommitMessages(). This guarantees that if your Go consumer crashes midway through processing, the event is re-delivered on restart.
+   2. Redis Fail-Open Protection: If your business action fails, the Redis key is deleted (c.redisClient.Del). This allows the event to be safely retried upon the next consumer poll loop.
+   3. Key Expiration: The 7-day expiration ensures Redis doesn't face infinite memory leaks while safely covering typical disaster-recovery window frames.

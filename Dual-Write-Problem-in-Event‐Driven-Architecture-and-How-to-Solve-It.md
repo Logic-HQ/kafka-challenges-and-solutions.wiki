@@ -1,0 +1,1 @@
+A deep dive into the dual write problem in event-driven micro-services — why writing to a database and publishing an event without silent fails, and how to fix it with the Outbox Pattern, Change Data Capture, and Event Sourcing.

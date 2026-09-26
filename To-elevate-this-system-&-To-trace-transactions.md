@@ -1,6 +1,8 @@
 To elevate this system to a true production-grade platform, we will implement Confluent Schema Registry integration with Avro serialization for strict schema verification, and add OpenTelemetry (OTel) tracing.
 Using Avro prevents breaking downstream systems because any event with unapproved columns or data types is caught directly at the database engine or the Debezium level. OpenTelemetry links your Go application's local MySQL transaction with the background Debezium capture and the ultimate Go consumer process using a shared context trace ID.
+
 ------------------------------
+
 ## 1. Updated docker-compose.yml Architecture
 We need to add two more system layers to your multi-container environment: the Confluent Schema Registry and an OpenTelemetry Collector (paired with a Jaeger visual backend UI).
 Replace your docker-compose.yml file with this configuration:
@@ -9,6 +11,7 @@ FILE:
 [docker-compose-otel.yml](https://github.com/Logic-HQ/kafka-challenges-and-solutions/blob/main/exactly-once-pipeline/cdc-environment-expanded/docker-compose-otel.yml)
 
 ------------------------------
+
 ## 2. Updating Debezium to Emit Verified Avro
 When configuring Debezium via curl, you must tell it to stop emitting JSON string blocks and instead use the Confluent Avro Converter. It will auto-register your Outbox fields inside the Schema Registry.
 Submit this configuration instead to activate the Avro-enabled engine:
@@ -17,6 +20,7 @@ FILE:
 [debezium-connector.sh](https://github.com/Logic-HQ/kafka-challenges-and-solutions/blob/main/exactly-once-pipeline/cdc-environment-expanded/debezium-connector.sh)
 
 ------------------------------
+
 ## 3. OpenTelemetry and Avro-Safe Go Consumer
 This modified consumer performs two advanced tasks:
 
@@ -29,6 +33,7 @@ FILE:
 [consumer_avro_otel.go](https://github.com/Logic-HQ/kafka-challenges-and-solutions/blob/main/kafka/outbox_events/consumer_avro_otel.go)
 
 ------------------------------
+
 ## How to trace transactions in production
 
    1. How the Trace ID bridges the divide: When you save your transactional outbox records inside Go using db.BeginTx(), you should record your active trace identifier into a column named trace_parent inside your outbox_events table (e.g. 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01).

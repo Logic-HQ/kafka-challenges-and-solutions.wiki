@@ -1,6 +1,4 @@
-# Debezium Replica Fallback Blueprint
-
-Here is your guide to completing the final two production pillars: setting up CI/CD pipelines for Schema Registry migrations and configuring MySQL Read-Replica fallback routing for high-availability database setups.
+Example pillars: setting up CI/CD pipelines for Schema Registry migrations and configuring MySQL Read-Replica fallback routing for high-availability database setups.
 
 ------------------------------
 

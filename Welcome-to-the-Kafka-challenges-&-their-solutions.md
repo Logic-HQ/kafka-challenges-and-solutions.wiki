@@ -1,6 +1,5 @@
-# Welcome to the Kafka challenges & solutions wiki!
 
-## Dual Write Problem in Event‐Driven Architecture
+## Challenge 1: Write Problem in Event‐Driven Architecture
 
 >  ── [Achieving EOS Exactly‐Once Semantics](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Achieving-EOS-Exactly%E2%80%90Once-Semantics)
 

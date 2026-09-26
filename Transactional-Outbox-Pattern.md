@@ -1,6 +1,9 @@
+
 To implement the Transactional Outbox Pattern, you split the process into two phases: writing the event to the database atomically alongside your business data, and publishing that event to Kafka using a separate, reliable process.
 Here is a step-by-step breakdown of how to design and write it.
+
 ------------------------------
+
 ## Step 1: Database Setup
 You need an outbox table inside the exact same database where your application data lives.
 

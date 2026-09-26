@@ -7,7 +7,7 @@ A dual-write means an application must write data to two separate, independent s
 The core issue is a lack of atomicity (an all-or-nothing guarantee) across the two distinct systems. Because a standard database transaction cannot span across an external network call to a Kafka cluster, you cannot safely wrap both actions in a single [ACID](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/ACID-explanation) transaction.
 
 This exposes your app to dangerous partial failures:
-* Database write succeeds, Kafka publish fails: Your local database updates, but downstream microservices never get the event (e.g., an order is saved, but billing or shipping is never triggered). [2, 5] 
+* Database write succeeds, Kafka publish fails: Your local database updates, but downstream microservices never get the event (e.g., an order is saved, but billing or shipping is never triggered).
 * Kafka publish succeeds, Database write fails: An event is broadcasted to the world, but the core transaction is rolled back or never saved locally
 
 

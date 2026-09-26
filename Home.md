@@ -16,3 +16,8 @@
 
 >  ──  ├── [To elevate this system & To trace transactions](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/To-elevate-this-system-&-To-trace-transactions)
 
+>  ──  ├── [Debezium Replica Fallback Blueprint](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Debezium-Replica-Fallback-Blueprint)
+
+>  ──  ├── [Consumer Lag Tracking & Local Deployment Validation](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Consumer-Lag-Tracking-&-Local-Deployment-Validation)
+
+>  ──  ├── [Unit Testing the Idempotent Go Consumer with Mock Messages](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Unit-Testing-the-Idempotent-Go-Consumer-with-Mock-Messages)

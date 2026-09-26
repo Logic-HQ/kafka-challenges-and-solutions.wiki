@@ -59,6 +59,7 @@ Confluent Schema Registry defaults to a BACKWARD compatibility mode, but for dec
 | FORWARD | Consumers with the old schema can read data written with the new schema. | You must update Debezium/Database first before updating your Go consumers. |
 | FULL | Rules of both BACKWARD and FORWARD are met simultaneously. | You can deploy Go consumers or Database updates in any order without service interruption. |
 
+
 ## Implementing a Smooth Schema Update (e.g., Adding a tenant_id field)
 
 To safely add a new field to your system under FULL compatibility, follow these three rules:
@@ -91,6 +92,7 @@ In your Go consumer, update your embedded schema text literal to include the new
 Because Debezium functions as a continuous log-tailing stream processor, running multiple instances of the same connector pointing to a single MySQL instance can lead to duplicate events or race conditions.
 To achieve high availability safely, Debezium relies on Kafka Connect Distributed Mode.
 
+```
                            ┌──────────────────────────────────┐
                            │      Kafka Connect Cluster       │
                            │                                  │
@@ -103,6 +105,8 @@ To achieve high availability safely, Debezium relies on Kafka Connect Distribute
                            │  │Debezium Task │ (Standby Node) │
                            │  └──────────────┘                │
                            └──────────────────────────────────┘
+
+```
 
 ## How Distributed Failover Operates
 

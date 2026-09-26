@@ -66,4 +66,70 @@ docker-compose logs -f go-app
 You will notice the Debezium engine parsing the binlog modification, structuring the raw payload data, routing it asynchronously over the account-events topic, and your Go consumer container logging safe, idempotent message consumption!
 
 
+---------------------------
+
+
+
+
+## "Production-Oriented" (DO NOT RUN on Production as this is examole!) Consumer Pattern: Dead Letter Queue (DLQ) & Metrics
+To move this system into production, we must protect the system against poison pills (messages that fail serialization or business logic repeatedly) without halting your main event-processing loop.
+Here is an architectural upgrade adding an automatic Dead Letter Queue (DLQ) pattern for isolated error handling and Prometheus metrics to track consumer performance.
+------------------------------
+## 1. Updated Idempotent Go Consumer with DLQ
+This implementation exposes native Prometheus counters and dynamically publishes unprocessable messages to a separate DLQ topic (account-events-dlq) so your consumer group can continue processing subsequent real-time messages.
+Save this script as your primary main.go file:
+
+
+FILE:
+[consumer_dlq_m.go](https://github.com/Logic-HQ/kafka-challenges-and-solutions/blob/main/kafka/outbox_events/consumer_dlq_m.go)
+
+
+------------------------------
+## 2. Expanded Multi-Container docker-compose.yml
+This setup adds a dedicated Prometheus scraper instance to gather real-time consumer telemetry data.
+Replace your existing docker-compose.yml with this complete configuration:
+
+[docker-compose.yml](https://github.com/Logic-HQ/kafka-challenges-and-solutions/blob/main/exactly-once-pipeline/cdc-environment-expanded/docker-compose.yml)
+
+
+------------------------------
+## 3. The prometheus.yml Configuration Target
+Create a file named prometheus.yml in the root folder to instruct Prometheus to scrape telemetry data from your Go app container every 5 seconds:
+
+```yml
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: 'go-consumer-metrics'
+    static_configs:
+      - targets: ['go-app:8080']
+```
+
+------------------------------
+## How to Verify and Monitor the Infrastructure
+
+   1. Boot the complete environment:
+   
+   docker-compose up -d
+   
+   2. Simulate a regular successful write:
+   
+   ```sql
+   INSERT INTO outbox_events (id, aggregate_type, aggregate_id, event_type, payload) VALUES ('evt_clean_1', 'account', 'acc_1', 'MoneyWithdrawn', '{"amount": 50.00}');
+   ```
+   
+   3. Simulate a malformed poison pill payload (invalid JSON format):
+   
+   ```sql
+   INSERT INTO outbox_events (id, aggregate_type, aggregate_id, event_type, payload) VALUES ('evt_poison_2', 'account', 'acc_2', 'MoneyWithdrawn', '{"amount": invalid_json_here}');
+   ```
+FILE:
+[simulate-tests.sql](https://github.com/Logic-HQ/kafka-challenges-and-solutions/blob/main/exactly-once-pipeline/cdc-environment-expanded/sql-prompts/simulate-tests.sql)
+
+
+   4. Access the Scraper Interface:
+   Open http://localhost:9090 in your web browser. You can execute expressions like consumer_events_processed_total or consumer_events_failed_total to watch telemetry metrics adjust in real-time as jobs execute.
+
+
+
 

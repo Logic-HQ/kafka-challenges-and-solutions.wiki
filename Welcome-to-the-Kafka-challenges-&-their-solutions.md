@@ -1,3 +1,6 @@
+# Kafka challenges & their solutions
+
+about Kafka challenge section
 
 ## Challenge 1: Write Problem in Event‐Driven Architecture
 
@@ -20,3 +23,10 @@
 >  ──  ├── [Consumer Lag Tracking & Local Deployment Validation](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Consumer-Lag-Tracking-&-Local-Deployment-Validation)
 
 >  ──  ├── [Unit Testing the Idempotent Go Consumer with Mock Messages](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Unit-Testing-the-Idempotent-Go-Consumer-with-Mock-Messages)
+
+<details>
+  <summary>Click to expand this accordion</summary>
+  
+  ### Inside the Accordion
+  Your content goes here. You can use standard **Markdown** formatting, lists, or code blocks inside the body.
+</details>

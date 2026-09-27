@@ -16,10 +16,10 @@ To solve the Dual-Write Problem where an application must update a MySQL databas
 
 
 
-> ### [💡 Dual Write Problem in Event‐Driven Architecture and How to Solve It](https://github.com)
+> ### [Dual Write Problem in Event‐Driven Architecture and How to Solve It](https://github.com)
 > Master data consistency between relational databases and event streams without breaking microservice boundaries.
 
-> ### [🎯 Achieving EOS Exactly‐Once Semantics](https://github.com)
+> ### [Achieving EOS Exactly‐Once Semantics](https://github.com)
 > A deep dive into transactional producers, consumer coordinate configurations, and processing guarantees.
 
 

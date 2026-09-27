@@ -10,6 +10,9 @@ Dual-Write is High-Priority and most common challenge developers faced.
 To solve the Dual-Write Problem where an application must update a MySQL database and publish an event to Kafka atomically, we have two primary architectural paths.
 
 
+<details>
+<summary><h2>Options: Outbox Pattern & Two-Phase Commit details</h2></summary>
+
 Option A: The Transactional Outbox Pattern + CDC (Debezium)
 Instead of your application trying to write to both places, it writes only to MySQL. The event is stored in a dedicated outbox table within the same database transaction as your business data. A Change Data Capture (CDC) engine then streams it to Kafka.
 
@@ -60,6 +63,7 @@ Your Go application orchestrates a distributed transaction between MySQL and Kaf
 | Real-world Adoption	| 🏆 Industry Standard for Microservices	| Rare (Mostly used within Kafka Streams/Java) |
 
 ------
+</details>
 
 > ### [Dual Write Problem in Event‐Driven Architecture and How to Solve It](https://github.com/Logic-HQ/kafka-challenges-and-solutions/wiki/Dual-Write-Problem-in-Event%E2%80%90Driven-Architecture-and-How-to-Solve-It)
 > Master data consistency between relational databases and event streams without breaking microservice boundaries.

@@ -1,7 +1,7 @@
 Click on any section below to expand the available blueprints and deep dives.
 
 
-<details>
+<details open>
 <summary><h2>1. Dual-Write Challenge</h2></summary>
 <br>
 

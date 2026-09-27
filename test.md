@@ -3,17 +3,13 @@
 Click on any section below to expand the available blueprints and deep dives.
 
 
-
-Core Architecture & High-Priority Challenges
-
-## Dual-Write
-
-To solve the Dual-Write Problem where an application must update a MySQL database and publish an event to Kafka atomically, we have two primary architectural paths.
-
 <details>
-<summary><b>blueprints</b></summary>
+<summary><h2>1. Dual-Write Challenge</h2></summary>
 <br>
 
+Dual-Write is High-Priority and most common challenge developers faced.
+
+To solve the Dual-Write Problem where an application must update a MySQL database and publish an event to Kafka atomically, we have two primary architectural paths.
 
 
 > ### [Dual Write Problem in Event‐Driven Architecture and How to Solve It](https://github.com)
@@ -46,9 +42,10 @@ To solve the Dual-Write Problem where an application must update a MySQL databas
 * **[Consumer Lag Tracking & Local Deployment Validation](https://github.com)** — Monitoring consumer performance and tuning offsets.
 * **[To elevate this system & To trace transactions](https://github.com)** — Implementing distributed tracing headers across streams.
 
-</details>
-
 <br>
 
 ---
+</details>
+
+
 

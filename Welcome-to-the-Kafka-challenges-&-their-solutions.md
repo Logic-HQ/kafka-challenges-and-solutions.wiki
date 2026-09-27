@@ -1,5 +1,3 @@
-# Kafka Challenges & Their Solutions
-
 Click on any section below to expand the available blueprints and deep dives.
 
 

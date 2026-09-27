@@ -10,7 +10,7 @@ Core Architecture & High-Priority Challenges
 
 To solve the Dual-Write Problem where an application must update a MySQL database and publish an event to Kafka atomically, we have two primary architectural paths.
 
-<details open>
+<details>
 <summary><b>blueprints</b></summary>
 <br>
 

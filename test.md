@@ -35,16 +35,16 @@ To solve the Dual-Write Problem where an application must update a MySQL databas
 
 
 
-<b>🧪 Testing & Local Infrastructure Setup</b>
+<b>Testing & Local Infrastructure Setup</b>
 
-* 🐳 **[Docker Compose environment EOP fpr Go app](https://github.com)** — Spinning up multi-node local environments safely.
-* 🧪 **[Unit Testing the Idempotent Go Consumer with Mock Messages](https://github.com)** — Writing isolated tests for exactly-once handlers.
+* **[Docker Compose environment EOP fpr Go app](https://github.com)** — Spinning up multi-node local environments safely.
+* **[Unit Testing the Idempotent Go Consumer with Mock Messages](https://github.com)** — Writing isolated tests for exactly-once handlers.
 
 
-<b>🔍 Observability & Operations</b>
+<b>Observability & Operations</b>
 
-* 📊 **[Consumer Lag Tracking & Local Deployment Validation](https://github.com)** — Monitoring consumer performance and tuning offsets.
-* 🕵️‍♂️ **[To elevate this system & To trace transactions](https://github.com)** — Implementing distributed tracing headers across streams.
+* **[Consumer Lag Tracking & Local Deployment Validation](https://github.com)** — Monitoring consumer performance and tuning offsets.
+* **[To elevate this system & To trace transactions](https://github.com)** — Implementing distributed tracing headers across streams.
 
 </details>
 
